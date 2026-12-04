@@ -1,4 +1,9 @@
 import 'dotenv/config';
+import fs from 'fs';
+import 'csv-parse/sync';
+import 'csv-stringify/sync';
+import { createRequire } from 'module';
+import { EOL } from "node:os";
 
 export async function DiscordRequest(endpoint, options) {
   // append endpoint to root API URL
@@ -44,4 +49,112 @@ export function getRandomEmoji() {
 
 export function capitalize(str) {
   return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+export function updateCounter(user, int) {
+    const require = createRequire(import.meta.url);
+
+//    const fs = require('fs');
+    const { parse } = require('csv-parse/sync');
+    const { stringify } = require('csv-stringify/sync');
+
+    const filePath = 'counter.csv';
+    const content = fs.readFileSync(filePath, 'utf8');
+    console.log(content);
+    // 1. Parse CSV into an array of objects
+    const records = parse(content, { columns: true, skip_empty_lines: true });
+
+    // 2. Increment a specific column (e.g., 'count')
+    let i = 0;
+    let totalBeers = 0
+    for (const row of records) {
+      if (row.Drinker === user) { // Optional condition to target a specific row
+        i++;
+        row.Beers = Number(row.Beers) + Number(int);
+        totalBeers = row.Beers;
+      }
+    }
+
+    // 3. Convert back to CSV string and write to file
+    const output = stringify(records, { header: true });
+    fs.writeFileSync(filePath, output, 'utf8');
+
+    if (i === 0) {
+    const updateStr = `${user},${int}${EOL}`;
+    totalBeers = `${int}`;
+        fs.appendFile(filePath, updateStr, (err) => {
+        if (err){
+            console.log(err);
+        }else{
+        console.log("New user successfully added");}
+        });
+    }
+
+    return totalBeers;
+}
+
+export function printTable(){
+    const webhookUrl= "https://discord.com/api/webhooks/1577908006736109578/K_U1Eo1Wfh4sUeic6BOJY8x5qa0ZSmYMGLzSAzX4usLH-9zO9KZCSvGSd5Pk-LaDEMGd";
+    const content = fs.readFileSync('counter.csv', 'utf8');
+    const require = createRequire(import.meta.url);
+    const { parse } = require('csv-parse/sync');
+    const records = parse(content, { columns: true, skip_empty_lines: true });
+
+    let table = "Drinker".padEnd(20)+"\t| Beers\n_____________________\n";
+
+    for (const row of records) {
+        table += row.Drinker.padEnd(15)+'\t| '+row.Beers+'\n';
+        }
+    fetch(webhookUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        content: `${table}`,
+      }),
+    })
+      .then((res) => {
+        if (res.ok) console.log("Message sent!");
+      })
+      .catch((err) => console.error(err));
+    return content;
+}
+
+export function sumBeers(){
+    const content = fs.readFileSync('counter.csv', 'utf8');
+    const require = createRequire(import.meta.url);
+    const { parse } = require('csv-parse/sync');
+    const { stringify } = require('csv-stringify/sync');
+    const webhookUrl= "https://discord.com/api/webhooks/1577908006736109578/K_U1Eo1Wfh4sUeic6BOJY8x5qa0ZSmYMGLzSAzX4usLH-9zO9KZCSvGSd5Pk-LaDEMGd";
+    const records = parse(content, { columns: true, skip_empty_lines: true });
+
+    let sumBeers = 0
+    for (const row of records) {
+      sumBeers += Number(row.Beers)
+    }
+
+    fetch(webhookUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        content: `Total Beers Drank: ${sumBeers}`,
+      }),
+    })
+      .then((res) => {
+        if (res.ok) console.log("Message sent!");
+      })
+      .catch((err) => console.error(err));
+
+    return sumBeers
+}
+
+function sleep(ms) {
+         return new Promise((resolve) => setTimeout(resolve, ms));
+       }
+
+export async function wait(){
+    await sleep(3000);
 }
