@@ -93,8 +93,8 @@ export function updateCounter(user, int) {
 }
 
 export function printTable(){
-    const webhookUrl= "https://discord.com/api/webhooks/1578643414021570762/Vtd2nM8u_iK457TKQ4y2YKBdOdHa2G2aacq_bWQ2-yUPtRAWhsalkGf42v4ZzOk06TtU"; //live server
-//    const webhookUrl= "https://discord.com/api/webhooks/1577908006736109578/K_U1Eo1Wfh4sUeic6BOJY8x5qa0ZSmYMGLzSAzX4usLH-9zO9KZCSvGSd5Pk-LaDEMGd"; //test server
+    const webhookUrl=process.env.WEBHOOK_URL_PROD;
+//    const webhookUrl=process.env.WEBHOOK_URL_UAT;
     const content = fs.readFileSync('counter.csv', 'utf8');
     const require = createRequire(import.meta.url);
     const { parse } = require('csv-parse/sync');
@@ -127,28 +127,12 @@ export function sumBeers(){
     const require = createRequire(import.meta.url);
     const { parse } = require('csv-parse/sync');
     const { stringify } = require('csv-stringify/sync');
-//    const webhookUrl= "https://discord.com/api/webhooks/1578643414021570762/Vtd2nM8u_iK457TKQ4y2YKBdOdHa2G2aacq_bWQ2-yUPtRAWhsalkGf42v4ZzOk06TtU"; //live server
-//    const webhookUrl= "https://discord.com/api/webhooks/1577908006736109578/K_U1Eo1Wfh4sUeic6BOJY8x5qa0ZSmYMGLzSAzX4usLH-9zO9KZCSvGSd5Pk-LaDEMGd"; //test server
     const records = parse(content, { columns: true, skip_empty_lines: true });
 
     let sumBeers = 0
     for (const row of records) {
       sumBeers += Number(row.Beers)
     }
-
-//    fetch(webhookUrl, {
-//      method: "POST",
-//      headers: {
-//        "Content-Type": "application/json",
-//      },
-//      body: JSON.stringify({
-//        content: `Total Beers Drank: ${sumBeers}`,
-//      }),
-//    })
-//      .then((res) => {
-//        if (res.ok) console.log("Message sent!");
-//      })
-//      .catch((err) => console.error(err));
 
     return sumBeers
 }
