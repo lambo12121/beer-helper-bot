@@ -41,45 +41,19 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
   if (type === InteractionType.APPLICATION_COMMAND) {
     const { name } = data;
 
-    // "test" command
-    if (name === 'test') {
-      // Send a message into the channel where command was triggered from
-      return res.send({
-        type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
-        data: {
-          flags: InteractionResponseFlags.IS_COMPONENTS_V2,
-          components: [
-            {
-              type: MessageComponentTypes.TEXT_DISPLAY,
-              // Fetches a random emoji to send from a helper function
-              content: `hello world ${getRandomEmoji()}`
-            }
-          ]
-        },
-      });
-    }
-
     //"beer" command
     if (name === 'beer'){
         const userId = req.body.member.user.global_name;
         console.log(`${userId}`);
         const counter = req.body.data.options[0].value;
         console.log(`counter: ${counter}`);
-//        console.log(res);
 
         const totalBeers = updateCounter(`${userId}`,`${counter}`);
 
-//        const userMessage = options.getString('message');
+        printTable();
+        wait();
+        sumBeers();
 
-//        console.log('${userMessage}');
-//        const counterMessage = printCounter;
-         printTable();
-         wait();
-         sumBeers();
-//        const csvChannel = getChannel('1577890121947283507');
-
-//        req.guild.channels.cache.fetch('1577890121947283507').send(counterMessage);
-//        await channel.send(`${counterMessage}`);
         return res.send({
             type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
             data: {
@@ -87,7 +61,6 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
                 components: [
                 {
                   type: MessageComponentTypes.TEXT_DISPLAY,
-                  // Fetches a random emoji to send from a helper function
                   content: `added ${counter} beers for ${userId} for a total of ${totalBeers} beers!`
                 }
               ]

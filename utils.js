@@ -54,7 +54,6 @@ export function capitalize(str) {
 export function updateCounter(user, int) {
     const require = createRequire(import.meta.url);
 
-//    const fs = require('fs');
     const { parse } = require('csv-parse/sync');
     const { stringify } = require('csv-stringify/sync');
 
@@ -156,5 +155,5 @@ function sleep(ms) {
        }
 
 export async function wait(){
-    await sleep(3000);
+    await sleep(5000);
 }
