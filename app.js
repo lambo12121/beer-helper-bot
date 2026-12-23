@@ -51,8 +51,8 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
         const totalBeers = updateCounter(`${userId}`,`${counter}`);
 
         printTable();
-        wait();
-        sumBeers();
+//        wait();
+//        sumBeers();
 
         return res.send({
             type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
