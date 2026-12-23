@@ -59,7 +59,7 @@ export function updateCounter(user, int) {
 
     const filePath = 'counter.csv';
     const content = fs.readFileSync(filePath, 'utf8');
-    console.log(content);
+//    console.log(content);
     // 1. Parse CSV into an array of objects
     const records = parse(content, { columns: true, skip_empty_lines: true });
 
@@ -93,7 +93,8 @@ export function updateCounter(user, int) {
 }
 
 export function printTable(){
-    const webhookUrl= "https://discord.com/api/webhooks/1578643414021570762/Vtd2nM8u_iK457TKQ4y2YKBdOdHa2G2aacq_bWQ2-yUPtRAWhsalkGf42v4ZzOk06TtU";
+//    const webhookUrl= "https://discord.com/api/webhooks/1578643414021570762/Vtd2nM8u_iK457TKQ4y2YKBdOdHa2G2aacq_bWQ2-yUPtRAWhsalkGf42v4ZzOk06TtU"; //live server
+    const webhookUrl= "https://discord.com/api/webhooks/1577908006736109578/K_U1Eo1Wfh4sUeic6BOJY8x5qa0ZSmYMGLzSAzX4usLH-9zO9KZCSvGSd5Pk-LaDEMGd"; //test server
     const content = fs.readFileSync('counter.csv', 'utf8');
     const require = createRequire(import.meta.url);
     const { parse } = require('csv-parse/sync');
@@ -125,7 +126,8 @@ export function sumBeers(){
     const require = createRequire(import.meta.url);
     const { parse } = require('csv-parse/sync');
     const { stringify } = require('csv-stringify/sync');
-    const webhookUrl= "https://discord.com/api/webhooks/1578643414021570762/Vtd2nM8u_iK457TKQ4y2YKBdOdHa2G2aacq_bWQ2-yUPtRAWhsalkGf42v4ZzOk06TtU";
+//    const webhookUrl= "https://discord.com/api/webhooks/1578643414021570762/Vtd2nM8u_iK457TKQ4y2YKBdOdHa2G2aacq_bWQ2-yUPtRAWhsalkGf42v4ZzOk06TtU"; //live server
+    const webhookUrl= "https://discord.com/api/webhooks/1577908006736109578/K_U1Eo1Wfh4sUeic6BOJY8x5qa0ZSmYMGLzSAzX4usLH-9zO9KZCSvGSd5Pk-LaDEMGd"; //test server
     const records = parse(content, { columns: true, skip_empty_lines: true });
 
     let sumBeers = 0

@@ -43,7 +43,7 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
 
     //"beer" command
     if (name === 'beer'){
-        const userId = req.body.member.user.global_name;
+        const userId =  req.body.member.nick ?? req.body.member.user.global_name ?? req.body.member.user.username;
         console.log(`${userId}`);
         const counter = req.body.data.options[0].value;
         console.log(`counter: ${counter}`);
